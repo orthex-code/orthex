@@ -1,0 +1,10 @@
+{
+  "name": "orthex-live-sample",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sample project in every Orthex live demo sandbox.",
+  "scripts": {
+    "test": "node --test"
+  }
+}

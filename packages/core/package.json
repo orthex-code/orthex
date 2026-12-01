@@ -1,0 +1,50 @@
+{
+  "name": "@orthex/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./browser": {
+      "types": "./src/browser/index.ts",
+      "default": "./src/browser/index.ts"
+    }
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@orthex/gate": "*",
+    "@types/diff": "^7.0.2",
+    "@types/node": "^26.6.6",
+    "@types/picomatch": "^4.0.3",
+    "@types/ws": "^8.18.2",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.1"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^2.0.115",
+    "@ai-sdk/google": "^2.0.111",
+    "@ai-sdk/openai": "^2.0.143",
+    "@ai-sdk/openai-compatible": "^1.0.63",
+    "ai": "^5.0.291",
+    "diff": "^8.0.4",
+    "fast-glob": "^3.3.1",
+    "jose": "^6.2.18",
+    "picomatch": "^4.0.7",
+    "ws": "^8.23.0",
+    "zod": "^4.6.7"
+  }
+}

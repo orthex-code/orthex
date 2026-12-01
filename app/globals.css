@@ -1,0 +1,480 @@
+@import "tailwindcss" source(none);
+@source "../app";
+@source "../components";
+@source "../lib";
+
+/* =====================================================================
+   Design tokens (landing). Values are pre-zoom CSS px: on screens
+   >= 768px the landing body is zoomed by --ui-scale (1.25).
+   ===================================================================== */
+@theme static {
+  --font-sans: var(--font-roboto-flex), "Roboto Flex", Arial, Helvetica, sans-serif;
+  --font-display: var(--font-doto), "Doto", ui-monospace, monospace;
+
+  --color-background: #f2f3f1;
+  --color-surface: #ffffffbf;
+  --color-surface-ink: #0009;
+  --color-ink: #000;
+  --color-ink-muted: #0000009e;
+  --color-ink-faint: #00000085;
+  --color-on-ink: #fff;
+  --color-accent: #4d0099;
+  --color-warning: #d97706;
+  --color-amber-400: #fcbb00;
+  /* price moves: up = blue, down = orange-red (never green/red) */
+  --color-up: #7cc4ff;
+  --color-up-ink: #2f86cf;
+  --color-down: #ff8466;
+  --color-down-ink: #e2603f;
+
+  --text-body: 13px;
+  --text-body--line-height: 1.2;
+  --text-label: 13px;
+  --text-label--line-height: 0.9;
+  --text-caption: 10px;
+  --text-caption--line-height: 0.9;
+  --text-heading: 32px;
+  --text-heading--line-height: 1;
+  --text-subheading: 19px;
+  --text-subheading--line-height: 1.2;
+  --text-title: 32px;
+  --text-title--line-height: 1.15;
+
+  --radius-pill: 19.218px;
+  --radius-card: 20px;
+
+  --container-content: 762px;
+  --container-media: 506px;
+  --container-copy: 378px;
+
+  --spacing-page-gutter: 20px;
+  --spacing-section: 180px;
+  --spacing-grid: 52px;
+  --spacing-gutter: 6px;
+
+  --blur-surface: 10px;
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+}
+
+:root {
+  --ui-scale: 1.25;
+  --viewport-height: 100vh;
+}
+@supports (height: 100lvh) {
+  :root {
+    --viewport-height: 100lvh;
+  }
+}
+@media (max-width: 767px) {
+  :root {
+    --ui-scale: 1;
+    --text-body: 16px;
+    --text-label: 16px;
+    --text-caption: 12px;
+    --text-subheading: 22px;
+    --text-heading: 36px;
+    --text-title: 36px;
+  }
+}
+
+@property --gradient-ring-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+/* The zoom only applies on the landing page (the /terminal route shares this file). */
+body:has([data-landing]) {
+  zoom: var(--ui-scale);
+  background: var(--color-background);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+@utility fade-sides {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 var(--fade-sides-size, 12%),
+    #000 calc(100% - var(--fade-sides-size, 12%)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 var(--fade-sides-size, 12%),
+    #000 calc(100% - var(--fade-sides-size, 12%)),
+    transparent 100%
+  );
+}
+
+/* =====================================================================
+   Components
+   ===================================================================== */
+@layer components {
+  .surface-plate {
+    background-color: var(--color-surface);
+    -webkit-backdrop-filter: blur(var(--blur-surface));
+    backdrop-filter: blur(var(--blur-surface));
+  }
+  .surface-plate-ink {
+    background-color: var(--color-surface-ink);
+    -webkit-backdrop-filter: blur(var(--blur-surface));
+    backdrop-filter: blur(var(--blur-surface));
+  }
+
+  .interactive-quiet {
+    transition: opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  @media (hover: hover) {
+    .interactive-quiet:hover {
+      opacity: 0.6;
+    }
+  }
+
+  .interactive-tint {
+    transition-property: color, background-color, border-color;
+    transition-duration: 0.15s;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  @media (hover: hover) {
+    .interactive-tint:hover {
+      background-color: color-mix(in oklab, var(--color-ink) 5%, transparent);
+    }
+  }
+  .interactive-tint[aria-expanded="true"] {
+    background-color: color-mix(in oklab, var(--color-ink) 5%, transparent);
+  }
+
+  .scrollbar-quiet {
+    --scrollbar-thumb: #d3d3d333;
+    --scrollbar-thumb-hover: var(--color-ink);
+  }
+  .scrollbar-quiet::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-quiet::-webkit-scrollbar-track {
+    background: 0 0;
+  }
+  .scrollbar-quiet::-webkit-scrollbar-thumb {
+    border-radius: var(--radius-pill);
+    background-color: var(--scrollbar-thumb);
+  }
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  .fade-bottom {
+    --fade-bottom-size: 24px;
+    mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fade-bottom-size)), transparent 100%);
+  }
+
+  .cases-track > * {
+    flex: 0 0 calc((100% - (var(--per-view) - 1) * var(--spacing-gutter)) / var(--per-view));
+  }
+  .cases-reel {
+    --fade-sides-size: max(
+      64px,
+      (100% - var(--container-content)) / 2 - (var(--container-content) + var(--spacing-gutter)) / var(--per-view)
+    );
+  }
+  @media not all and (min-width: 900px) {
+    .cases-reel {
+      --fade-sides-size: var(--spacing-page-gutter);
+    }
+  }
+
+  .loop-progress {
+    top: 50%;
+    top: round(50%, 4px);
+  }
+
+  .dot-icon-dot {
+    transform-box: fill-box;
+    transform-origin: 50%;
+  }
+
+  .gradient-ring {
+    position: relative;
+  }
+  .gradient-ring::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 2.5px;
+    pointer-events: none;
+    background: conic-gradient(from var(--gradient-ring-angle), #f0d5be, #e8bedb, #c3bef2, #f0d5be);
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    animation: 6s linear infinite gradient-ring-spin;
+  }
+}
+
+/* =====================================================================
+   Loop scroller (>= 1024px)
+   ===================================================================== */
+.loop-root {
+  width: 100%;
+  height: calc(100vh / var(--ui-scale, 1));
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+@media screen and (max-width: 1023px) {
+  .loop-root {
+    height: auto;
+    position: relative;
+    overflow: visible;
+  }
+}
+.loop-container {
+  will-change: transform;
+  backface-visibility: hidden;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateZ(0);
+}
+.loop-wrap {
+  width: 100%;
+  position: relative;
+}
+
+/* =====================================================================
+   Motion (verbatim timings from the reference)
+   ===================================================================== */
+.reveal {
+  opacity: 0;
+  filter: blur(8px);
+  transition-property: opacity, filter;
+  transition-duration: 0.28s, 0.56s;
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1), cubic-bezier(0.4, 0, 0.2, 1);
+}
+.reveal[data-reveal="shown"] {
+  opacity: 1;
+  filter: blur(0.001px);
+}
+.reveal[data-reveal="settled"] {
+  opacity: 1;
+  filter: none;
+}
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    filter: none;
+    transition: none;
+  }
+}
+
+@keyframes media-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.media-in {
+  animation: 0.4s ease-out media-in;
+}
+.consent-in {
+  transition:
+    opacity 0.3s ease-out,
+    translate 0.3s ease-out;
+}
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  .media-in {
+    animation: none;
+  }
+  .consent-in {
+    transition: none;
+  }
+}
+
+@keyframes chat-line-in {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.chat-line-in {
+  animation: 0.26s ease-out both chat-line-in;
+}
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  .chat-line-in {
+    animation: none;
+  }
+}
+
+@keyframes thinking-flow {
+  0% {
+    background-position: 200% 0;
+  }
+}
+@keyframes thinking-icon {
+  50% {
+    color: #9333ea;
+  }
+}
+.thinking-text {
+  color: #0000;
+  background: linear-gradient(90deg, #f97316, #9333ea, #f97316) 0 0 / 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: 2s steps(48, end) infinite thinking-flow;
+}
+.thinking-icon {
+  color: #f97316;
+  animation: 2s steps(48, end) infinite thinking-icon;
+}
+@media (prefers-reduced-motion: reduce) {
+  .thinking-text,
+  .thinking-icon {
+    animation: none;
+  }
+}
+
+@keyframes mock-content-in {
+  0% {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.mock-content-in {
+  animation: 0.3s ease-out both mock-content-in;
+}
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  .mock-content-in {
+    animation: none;
+  }
+}
+
+@keyframes hero-placeholder {
+  0% {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(0.9em);
+  }
+  12%,
+  86% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(-0.9em);
+  }
+}
+.hero-placeholder {
+  animation: 3.4s ease-in-out both hero-placeholder;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-placeholder {
+    animation: none;
+  }
+}
+
+@keyframes cards-in {
+  0% {
+    opacity: 0;
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+.cards-swap {
+  animation: 0.4s ease-out cards-in;
+}
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  .cards-swap {
+    animation: none;
+  }
+}
+
+@keyframes gradient-ring-spin {
+  to {
+    --gradient-ring-angle: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gradient-ring::before {
+    animation: none;
+  }
+}
+
+@keyframes logo-marquee {
+  to {
+    transform: translateX(var(--logo-marquee-shift));
+  }
+}
+.logo-marquee {
+  animation: logo-marquee var(--logo-marquee-duration) linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee {
+    animation: none;
+  }
+  .carousel-progress {
+    animation: none !important;
+  }
+}
+
+@keyframes carousel-progress {
+  0% {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes cable-flow {
+  to {
+    stroke-dashoffset: -18px;
+  }
+}
+.cable-flow {
+  stroke-dasharray: 0 18;
+  animation: 1.6s linear infinite cable-flow;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cable-flow {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-safe-ping {
+    animation: none !important;
+  }
+}

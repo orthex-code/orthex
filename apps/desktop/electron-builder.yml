@@ -1,0 +1,46 @@
+# Windows installer for the Orthex desktop app: `npm run dist -w orthex-desktop` (builds first, see "predist").
+# Output: release/Orthex Setup <version>.exe, its .blockmap, latest.yml and release/win-unpacked/ (gitignored).
+# Unsigned, per-user NSIS. `npm run release` also uploads them to GitHub Releases (needs GH_TOKEN).
+appId: com.orthex.desktop
+productName: Orthex
+directories:
+  output: release
+  buildResources: build
+# The bundle is self-contained (tsup inlines the core and its dependencies), so only dist/ ships: no node_modules
+# (in this npm workspace electron-builder would otherwise pack the root package's dependencies) and no rebuild.
+files:
+  - package.json
+  - dist/**
+  - "!dist/**/*.map"
+  - "!**/node_modules/**"
+npmRebuild: false
+asar: true
+extraMetadata:
+  main: dist/main.js
+# Auto-update feed (electron-updater) and where `npm run release` uploads: GitHub Releases, tag v<version>.
+publish:
+  provider: github
+  owner: orthex-code
+  repo: orthex
+  releaseType: release
+win:
+  target:
+    - target: nsis
+      arch: x64
+  icon: build/icon.png
+nsis:
+  # Orthex-Setup-<version>.exe: the name /install and the README give, and the one latest.yml points at.
+  artifactName: ${productName}-Setup-${version}.${ext}
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+# Hardening of the packaged Electron binary (https://www.electronjs.org/docs/latest/tutorial/fuses).
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  onlyLoadAppFromAsar: true
+  enableCookieEncryption: true
+  enableEmbeddedAsarIntegrityValidation: true
+  # The app loads only http://127.0.0.1 pages, never file://, so file:// gets no privileges beyond a browser's.
+  grantFileProtocolExtraPrivileges: false

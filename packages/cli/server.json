@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.orthex-code/orthex-mcp",
+  "title": "Orthex",
+  "description": "Hand coding tasks to Orthex, a bring-your-own-key AI coding agent; get back its reply and changes.",
+  "version": "0.1.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "orthex-code",
+      "version": "0.1.1",
+      "transport": { "type": "stdio" },
+      "packageArguments": [{ "type": "positional", "value": "mcp" }],
+      "environmentVariables": [
+        { "name": "ANTHROPIC_API_KEY", "description": "Anthropic API key", "isRequired": false, "isSecret": true, "format": "string" },
+        { "name": "OPENAI_API_KEY", "description": "OpenAI API key", "isRequired": false, "isSecret": true, "format": "string" },
+        { "name": "GOOGLE_GENERATIVE_AI_API_KEY", "description": "Google Gemini API key", "isRequired": false, "isSecret": true, "format": "string" },
+        { "name": "OPENROUTER_API_KEY", "description": "OpenRouter API key", "isRequired": false, "isSecret": true, "format": "string" },
+        { "name": "ORTHEX_DEV_GATE", "description": "Set to 1 to use the dev gate (early preview: the wallet login site is not live yet)", "isRequired": false, "format": "string" },
+        { "name": "ORTHEX_SITE_URL", "description": "Login site for orthex login", "isRequired": false, "format": "string" }
+      ]
+    }
+  ]
+}

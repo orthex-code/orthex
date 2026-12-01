@@ -1,0 +1,30 @@
+Terminal-VT323.woff2
+====================
+Decoded byte-for-byte from the base64 @font-face embedded in https://ardor.cloud/retro-computer
+(17,936 bytes, WOFF2). The page registers it under the CSS family name 'Terminal'.
+
+Origin (from the font's own name table):
+  Family:     VT323 Regular (PostScript name VT323-Regular), Version 2.000
+  Copyright:  Copyright 2011, The VT323 Project Authors (peter.hull@oikoi.com)
+  License:    SIL Open Font License 1.1 (name ID 14: http://scripts.sil.org/OFL)
+  The page source also says: "Typeface: VT323 by Peter Hull, SIL Open Font License."
+
+Shipping: allowed. OFL 1.1 permits use, embedding and redistribution (also commercial), provided the
+copyright notice and the OFL license text travel with the font files and the font is not sold on its own.
+The VT323 notice declares no Reserved Font Name. TODO before release: add the full OFL 1.1 text as
+OFL.txt in this folder (it is the standard text of the license; it was not downloaded here because this
+extraction only fetched from ardor.cloud).
+
+Coverage: 224 code points, all of printable ASCII 32-126. It does NOT contain box-drawing, block,
+arrow or symbol glyphs (U+2500-257F, U+2580-259F, U+25A0-25FF, U+2190-21FF, ✓ ∞ ⌕ ⌖ ⟳). The terminal
+draws ─ │ █ ▀ ▄ ▌ ▐ ░ ▒ ▓ itself with fillRect. Everything else (┌ ┐ └ ┘ ↗ → ↵ ↳ ↺ ✓ ▲ ■ ...) falls back
+to the system 'monospace' font inside the glyph atlas, so those glyphs differ per OS.
+
+CSS:
+  @font-face {
+    font-family: 'Terminal';
+    src: url('/fonts/terminal/Terminal-VT323.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+  }
+  The engine waits for document.fonts.load("24px Terminal") before building its glyph atlases.

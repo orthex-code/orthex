@@ -1,0 +1,29 @@
+
+# orthex.codes: Caddy terminates TLS (Let's Encrypt) and proxies to orthex-web.service on 127.0.0.1:5350.
+# Appended to /etc/caddy/Caddyfile on the shared VPS (infra/deploy/README.md).
+
+www.orthex.codes {
+	redir https://orthex.codes{uri} permanent
+}
+
+orthex.codes {
+	encode zstd gzip
+
+	header {
+		-Server
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+
+	@static path /_next/static/*
+	header @static Cache-Control "public, max-age=31536000, immutable"
+
+	@admin path /admin /admin/* /api/admin/*
+	header @admin X-Robots-Tag "noindex, nofollow"
+
+	reverse_proxy 127.0.0.1:5350 {
+		# The gate rate-limits per client IP (TRUST_PROXY_IP=true): always overwrite what the client sent.
+		header_up X-Real-IP {remote_host}
+	}
+}

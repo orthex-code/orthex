@@ -1,0 +1,54 @@
+{
+  "name": "orthex-code",
+  "version": "0.1.1",
+  "mcpName": "io.github.orthex-code/orthex-mcp",
+  "description": "Orthex: a bring-your-own-key AI coding agent with a CRT terminal UI.",
+  "license": "UNLICENSED",
+  "keywords": [
+    "ai",
+    "coding-agent",
+    "cli",
+    "mcp",
+    "crt",
+    "terminal"
+  ],
+  "type": "module",
+  "bin": {
+    "orthex": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.map",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "npm run build -w @orthex/ui && tsup && node -e \"require('fs').cpSync('../ui/dist','dist/ui',{recursive:true})\"",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^2.0.115",
+    "@ai-sdk/google": "^2.0.111",
+    "@ai-sdk/openai": "^2.0.143",
+    "@ai-sdk/openai-compatible": "^1.0.63",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "ai": "^5.0.291",
+    "diff": "^8.0.4",
+    "fast-glob": "^3.3.1",
+    "jose": "^6.2.18",
+    "open": "^10.2.0",
+    "ws": "^8.23.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@orthex/core": "*",
+    "@types/node": "^26.6.6",
+    "esbuild": "^0.28.2",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.1"
+  }
+}

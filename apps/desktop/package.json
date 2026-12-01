@@ -1,0 +1,33 @@
+{
+  "name": "orthex-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Orthex desktop: the CRT terminal in its own window, one per project folder.",
+  "main": "dist/main.js",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "npm run build -w @orthex/ui && tsup && node -e \"require('fs').cpSync('../../packages/ui/dist','dist/ui',{recursive:true})\"",
+    "predist": "npm run build",
+    "dist": "electron-builder --win nsis --publish never",
+    "smoke:packaged": "node scripts/smoke-packaged.mjs",
+    "start": "electron .",
+    "test": "vitest run --project unit",
+    "test:e2e": "npm run build && vitest run --project e2e",
+    "typecheck": "tsc --noEmit",
+    "prerelease": "npm run build",
+    "release": "electron-builder --win nsis --publish always"
+  },
+  "devDependencies": {
+    "@orthex/core": "*",
+    "@types/node": "^26.6.6",
+    "electron": "45.4.1",
+    "electron-builder": "26.18.0",
+    "electron-updater": "^6.8.11",
+    "playwright-core": "1.65.1",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.1"
+  }
+}

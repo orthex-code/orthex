@@ -1,0 +1,64 @@
+/* Orthex additions to the Orthex design system (scoped under .ox like ox.css). */
+.ox-page { min-height: 100vh; background: var(--page); color: var(--ink-2); font-family: var(--sans); font-size: 16px; line-height: 1.5; }
+.ox-page h1, .ox-page h2, .ox-page h3, .ox-page h4, .ox-page p { font-weight: inherit; }
+.ox .logo { display: inline-flex; align-items: center; gap: 12px; font-family: var(--display); font-weight: 600; font-size: 24px; letter-spacing: 0.01em; }
+.ox .logo .word { display: grid; line-height: 1.05; }
+.ox .logo .word small { font-family: var(--sans); font-size: 12px; font-weight: 600; color: var(--faint); letter-spacing: 0; }
+
+/* marquee initial badge (providers and MCP hosts) */
+.ox .marquee .item .wk { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; background: rgba(201, 100, 66, 0.22); color: var(--sky); font-family: var(--mono); font-size: 12px; font-weight: 600; }
+
+/* capabilities: six plates in three columns */
+.ox .plates4.plates6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 980px) { .ox .plates4.plates6 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .ox .plates4.plates6 { grid-template-columns: 1fr; } }
+
+.ox .case-ico { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #3a2a22; color: var(--sky); border: 1px solid rgba(217, 119, 87, 0.35); }
+.ox .case-ico svg { width: 15px; height: 15px; }
+
+/* access tiers */
+.ox .tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 980px) { .ox .tiers { grid-template-columns: 1fr; } }
+.ox .tier .inner { display: flex; flex-direction: column; gap: 14px; min-height: 340px; }
+.ox .tier .price { display: flex; align-items: baseline; gap: 6px; }
+.ox .tier .price b { font-family: var(--display); font-weight: 600; font-size: 52px; line-height: 1; color: var(--ink); }
+.ox .tier .price span { color: var(--faint); font-weight: 600; }
+.ox .tier .use { font-family: var(--mono); font-size: 13px; color: var(--ink-2); padding: 10px 12px; border-radius: 10px; background: var(--surface-2); }
+.ox .tier.featured { box-shadow: 0 0 0 2px var(--blue), var(--shadow); }
+.ox .escrow-line .ca-chip { margin-left: auto; }
+
+/* Orthex globals give .reveal a blur for its old landing; the Orthex reveal is a fade and rise only. */
+.ox .reveal { filter: none; }
+
+/* docs and install pages */
+.ox .doc-sec { scroll-margin-top: 100px; }
+.ox .code-wrap { position: relative; }
+.ox .code-wrap .code-copy { position: absolute; top: 8px; right: 8px; }
+.ox .code-wrap .code-copy .copy { background: rgba(241, 239, 230, 0.08); color: #f1f1ef; border-radius: 8px; padding: 4px 8px; }
+.ox .steps-list { list-style: none; padding-left: 0 !important; counter-reset: st; display: grid; gap: 18px; margin: 18px 0; }
+.ox .steps-list > li { counter-increment: st; position: relative; padding: 18px 20px 18px 62px; margin: 0; border: 1px solid var(--line); border-radius: 16px; background: #fff; box-shadow: var(--shadow-soft); }
+.ox .steps-list > li::before { content: counter(st); position: absolute; left: 18px; top: 18px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; background: var(--blue-tint); color: var(--blue); font-weight: 700; font-size: 14px; }
+.ox .steps-list > li::marker { content: ""; }
+.ox .steps-list h3 { margin: 2px 0 6px; }
+.ox .steps-list p { margin: 0 0 10px; }
+.ox .steps-list pre.code { margin: 8px 0 0; }
+
+.ox .login-kv { grid-template-columns: 90px minmax(0, 1fr); align-items: center; }
+.ox .login-kv .input { width: 100%; }
+.ox .login-code { font-size: 20px; letter-spacing: .08em; color: var(--ink); }
+.ox .admin-token { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 980px) { .ox .admin-token { grid-template-columns: 1fr; } }
+.ox .wallet-msg { left: auto; right: 0; transform: none; top: 48px; min-width: 280px; padding: 12px 14px; color: #f1f1ef; font-size: 13.5px; }
+
+.ox hr.sep { border: 0; border-top: 1px solid var(--line); margin: 4px 0; width: 100%; }
+.ox .foot-x { gap: 8px; display: inline-flex; padding: 0; }
+
+.ox .x-link.soon { cursor: default; color: #b7b5a9; }
+.ox .x-link.soon:hover { border-color: rgba(241, 239, 230, 0.14); background: rgba(255, 255, 255, 0.06); }
+
+/* Buttons inside prose keep their own colours (prose links are terracotta and underlined). */
+.ox .prose a.btn { color: var(--face-ink); text-decoration: none; }
+.ox .prose a.btn:hover { color: var(--face-ink); }
+/* The navbar reads as solid once the page scrolls under it. */
+.ox .site-nav.scrolled { background: rgba(31, 30, 29, 0.97); }
+.ox .footer { margin-top: 96px; }
