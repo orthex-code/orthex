@@ -3,12 +3,12 @@
   "name": "io.github.orthex-code/orthex-mcp",
   "title": "Orthex",
   "description": "Hand coding tasks to Orthex, a bring-your-own-key AI coding agent; get back its reply and changes.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "orthex-code",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "transport": { "type": "stdio" },
       "packageArguments": [{ "type": "positional", "value": "mcp" }],
       "environmentVariables": [
