@@ -6,7 +6,7 @@ const A = "0xabcdef0123456789abcdef0123456789abcdef01";
 describe("readSettings", () => {
   it("has defaults", () => {
     const s = readSettings({} as NodeJS.ProcessEnv);
-    expect(s.chainId).toBe(4663);
+    expect(s.chainId).toBe(99901);
     expect(s.minHold).toBe(25000);
     expect(s.allowlist).toEqual([]);
     expect(s.production).toBe(false);
@@ -48,9 +48,9 @@ describe("readSettings", () => {
   });
 
   it("falls back on an invalid chain id outside production and throws in production", () => {
-    expect(readSettings({ ORTHEX_CHAIN_ID: "abc" } as NodeJS.ProcessEnv).chainId).toBe(4663);
+    expect(readSettings({ ORTHEX_CHAIN_ID: "abc" } as NodeJS.ProcessEnv).chainId).toBe(99901);
     expect(() => readSettings({ NODE_ENV: "production", ORTHEX_CHAIN_ID: "abc" } as NodeJS.ProcessEnv)).toThrow();
-    expect(readSettings({ NODE_ENV: "production" } as NodeJS.ProcessEnv).chainId).toBe(4663);
+    expect(readSettings({ NODE_ENV: "production" } as NodeJS.ProcessEnv).chainId).toBe(99901);
   });
 
   it("reads chain, min hold, rpc and domain", () => {

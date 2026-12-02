@@ -38,10 +38,10 @@ Holders get access by signing in with their wallet (SIWE). The server checks the
 
 ## 3. Constraints
 
-- **Disclaimers stay**, including inside the UI: not financial advice; $ORTHEX carries no promise of value; not affiliated with Robinhood Markets, Inc.
+- **Disclaimers stay**, including inside the UI: not financial advice; $ORTHEX carries no promise of value; not affiliated with Kinetiq or Hyperliquid.
 - **Colours:** up/positive is blue, down/negative is orange-red, never green/red. Diff colours count too: added lines blue, removed lines `#FF8466`.
 - **Default palette** is orange.
-- **Chain:** the token is on Robinhood Chain (chain ID 4663; testnet 46630).
+- **Chain:** the token is on Elysium (chain ID 99901; testnet 99801).
 - **The holder gate can be bypassed** by anyone who patches the local program, because the model and the agent both run on the user's machine. The owner accepted this: the gate protects access to the product and its UI, not the model.
 - **npm names:** the bare name `orthex` is taken. The package publishes as `orthex-code` (free on 2026-11-20) with the binary named `orthex`, so it is used as `npm i -g orthex-code` then `orthex`, or `npx orthex-code`. *(Builder's call; switch to a scoped `@orthex/cli` if that org can be registered.)*
 - **Not yet checked:** the $ORTHEX ticker, domain and X handle.
@@ -135,7 +135,7 @@ The engine stays as it is: character grid, shaders, palettes, sounds, Tab focus,
 - **Login flow:**
   - `orthex login` (or Login in the UI) starts a device flow: the website returns a short code, and the CLI opens `https://<site>/login?code=XXXX`.
   - The user connects their wallet and signs SIWE (EIP-4361, no gas).
-  - The server checks the code, the signature and the $ORTHEX `balanceOf` on Robinhood Chain against the minimum. The minimum is `[MIN $ORTHEX]` and the owner sets it.
+  - The server checks the code, the signature and the $ORTHEX `balanceOf` on Elysium against the minimum. The minimum is `[MIN $ORTHEX]` and the owner sets it.
   - If the balance is enough, the server issues a JWT signed with ES256: wallet, `exp` = 24 h, minimum at issue time.
   - The CLI polls the server and stores the JWT in `~/.orthex/auth.json`.
 - **The core verifies** the JWT signature with a public key bundled in the package and checks expiry before starting any agent turn. Not logged in, or expired, means the UI shows a login dialog and the agent stays locked. The balance is re-checked at each new login (24 h).
@@ -143,7 +143,7 @@ The engine stays as it is: character grid, shaders, palettes, sounds, Tab focus,
 - **Rate limits:** code issuing and polling are limited per IP.
 - **During sub-project 1** the gate interface exists with a `ORTHEX_DEV_GATE=1` bypass for development, clearly labelled.
 - **Where it runs** *(owner, 2026-11-20)*: this repo is deployed as the new Orthex site on a new domain. The SIWE nonce/verify code is ported from `COIN/newbrand`. The live Fresco site is not changed by this work; retiring it is a separate owner decision.
-- **Token for testing** *(owner, 2026-11-20)*: $ORTHEX does not exist yet. A test ERC-20 is deployed on Robinhood Chain testnet (46630). Chain ID, token address and minimum are **server settings**, not values built into the CLI. Switching to the real $ORTHEX at launch needs no new CLI release; the JWT carries the result, not the rule.
+- **Token for testing** *(owner, 2026-11-20)*: $ORTHEX does not exist yet. A test ERC-20 is deployed on Elysium testnet (99801). Chain ID, token address and minimum are **server settings**, not values built into the CLI. Switching to the real $ORTHEX at launch needs no new CLI release; the JWT carries the result, not the rule.
 - **Storage** *(builder's call)*: device codes and rate limits may live in memory, as long as the site runs as one process on one VPS.
 
 ### 5.5 MCP server (sub-project 3)
@@ -205,7 +205,7 @@ Within the decisions above, the builder chooses:
 ## 8. Part 2 design (holder gate + login), 2026-11-20
 
 Owner decisions:
-- No real token is deployed for testing. Every automated test uses a fake chain: an injected balance reader. A live chain check waits until $ORTHEX (or a test token) exists. Note: the Robinhood RPC was unreachable from the owner's machine via ISP DNS, so live checks may need the VPS or 1.1.1.1.
+- No real token is deployed for testing. Every automated test uses a fake chain: an injected balance reader. A live chain check waits until $ORTHEX (or a test token) exists. Note: live checks may need the VPS if the RPC is unreachable locally.
 
 Decisions by Claude (correctable):
 
@@ -241,7 +241,7 @@ Codes live in memory, with the single-process VPS assumption from §5.4.
 - Public key: lives in `packages/core/src/gate-public-key.ts`. `scripts/gen-gate-key.mjs` generates the pair: it prints the private key for `.env.local` and writes the public file. The core verifies `iss`/`aud` too. `ORTHEX_GATE_PUBLIC_KEY` env overrides the public key, for dev and tests.
 
 **Server settings (env).** None of these are baked into the CLI.
-- `ORTHEX_CHAIN_ID` (default 46630) and `ORTHEX_RPC_URL`.
+- `ORTHEX_CHAIN_ID` (default 99901) and `ORTHEX_RPC_URL`.
 - `ORTHEX_TOKEN_ADDRESS`, and `ORTHEX_MIN_HOLD` (whole tokens, default 25000).
 - `GATE_ALLOWLIST`: comma-separated wallets that pass without the token.
 - `APP_DOMAIN`.

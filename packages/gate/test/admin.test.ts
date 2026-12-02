@@ -18,7 +18,7 @@ let settings: GateSettings;
 beforeAll(async () => {
   dir = fs.mkdtempSync(path.join(os.tmpdir(), "orthex-admin-"));
   settings = {
-    chainId: 4663,
+    chainId: 99901,
     minHold: 25000,
     minHoldUsd: 10,
     allowlist: [],

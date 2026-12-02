@@ -183,8 +183,8 @@ export function chainFromSettings(
     ? (createPublicClient({
         chain: defineChain({
           id: settings.chainId,
-          name: "Robinhood Chain",
-          nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
+          name: "Elysium",
+          nativeCurrency: { name: "HYPE", symbol: "HYPE", decimals: 18 },
           rpcUrls: { default: { http: [settings.rpcUrl] } },
         }),
         transport: http(settings.rpcUrl),

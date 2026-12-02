@@ -295,7 +295,7 @@ function Numbers() {
           ))}
         </div>
         <div className="escrow-line reveal">
-          <span>{BRAND.ticker} on Robinhood Chain{site ? ` · chain ${site.chainId}` : ""}</span>
+          <span>{BRAND.ticker} on Elysium{site ? ` · chain ${site.chainId}` : ""}</span>
           <CaChip />
         </div>
       </div>

@@ -87,8 +87,8 @@ All names, with comments, are in `.env.example`. Copy it to `.env.local` (develo
 
 - `ORTHEX_GATE_PRIVATE_KEY`: PKCS8 PEM from the script. Without it every `/api/device/*` call answers 500 "Login is not configured".
 - `APP_DOMAIN`: the SIWE domain, i.e. the host the login page is served on, without scheme (for example `orthex.example`; include the port if it is not 443). The sign-in message must name it. The CLI builds the login link from its own `ORTHEX_SITE_URL`, so that URL's host must equal `APP_DOMAIN` exactly, port included; otherwise wallets warn that the message is for another site.
-- `ORTHEX_CHAIN_ID` (default 46630): the chain id in the sign-in message (the page takes it from the `/api/device/nonce` answer) and in the token. `NEXT_PUBLIC_ORTHEX_CHAIN_ID` only feeds the page's wagmi chain entry for the wallet connection (read at `next build`); keep them equal.
-- `ORTHEX_RPC_URL`: Robinhood Chain JSON-RPC, for the balance check and the smart-contract wallet (ERC-1271) fallback.
+- `ORTHEX_CHAIN_ID` (default 99901): the chain id in the sign-in message (the page takes it from the `/api/device/nonce` answer) and in the token. `NEXT_PUBLIC_ORTHEX_CHAIN_ID` only feeds the page's wagmi chain entry for the wallet connection (read at `next build`); keep them equal.
+- `ORTHEX_RPC_URL`: Elysium JSON-RPC (public `https://rpc.elysium.kinetiq.xyz`), for the balance check and the smart-contract wallet (ERC-1271) fallback.
 - `ORTHEX_TOKEN_ADDRESS`: the $ORTHEX contract. Empty means the token is not live: only `GATE_ALLOWLIST` wallets pass, everyone else gets "$ORTHEX is not live yet."
 - `ORTHEX_MIN_HOLD`: minimum holding in whole tokens (default 25000).
 - `GATE_ALLOWLIST`: comma-separated wallets that pass without holding the token.
@@ -123,13 +123,13 @@ Put the key in `.env.local` (step 1) and add `ORTHEX_GATE_FAKE_BALANCE=30000` to
 - Set `APP_DOMAIN` to the site's host (the host of that `ORTHEX_SITE_URL`, port included if not 443).
 - Set the one `TRUST_*` header option that matches the real proxy (`TRUST_CF_IP` behind Cloudflare only, `TRUST_PROXY_IP` behind nginx setting `X-Real-IP`), and neither otherwise.
 - Run one server process (codes, nonces and rate limits live in memory).
-- Run the live-chain check (token balance read and ERC-1271 fallback) from the VPS: the Robinhood RPC may be blocked from a local machine.
+- Run the live-chain check (token balance read and ERC-1271 fallback) from the VPS: the chain RPC may be blocked from a local machine.
 - Before a public launch: bucket IPv6 clients by /64 in the rate limiter, and cap the size of the limiter maps.
 
 ### 6. What has been tested
 
 - Fake chain only. On 2026-11-20 the whole login ran end to end in a scratch copy with a fake injected wallet: `next dev` with `ORTHEX_GATE_FAKE_BALANCE=30000` (approved: `orthex login` exits 0, then `orthex -p` runs without `ORTHEX_DEV_GATE`; the UI's `/login` turns ACCESS into `HOLDER 0x...` and a prompt runs), with `ORTHEX_GATE_FAKE_BALANCE=10` (denied: exit 1 with "holds less than", `orthex -p` exits 3), and `next build` + `next start` with `GATE_ALLOWLIST` (approved).
-- The live chain check has not been run: no $ORTHEX (or test) token exists yet, so the `ORTHEX_TOKEN_ADDRESS` + `ORTHEX_RPC_URL` balance read and the ERC-1271 fallback are untested against a real chain. The Robinhood RPC was unreachable from the owner's machine through the ISP's DNS: run that check from the VPS, or with DNS set to 1.1.1.1.
+- The live chain check has not been run: no $ORTHEX (or test) token exists yet, so the `ORTHEX_TOKEN_ADDRESS` + `ORTHEX_RPC_URL` balance read and the ERC-1271 fallback are untested against a real chain. Run that check from the VPS if the RPC is unreachable locally.
 
 ## MCP (part 3)
 
@@ -313,7 +313,7 @@ stop on their own when idle.
 ## Minimum, /admin, mainnet and domain (2026-11-21)
 
 - **Minimum hold: $10 of $ORTHEX** (`ORTHEX_MIN_HOLD_USD`, default 10), valued at login from the DEX price:
-  DexScreener (`tokens/v1/robinhood/<ca>`, most liquid pair where $ORTHEX is the base), then GeckoTerminal, cached a
+  DexScreener (`tokens/v1/elysium/<ca>`, most liquid pair where $ORTHEX is the base), then GeckoTerminal, cached a
   minute (`packages/gate/src/price.ts`). No price = the login answers 502 and the user retries. `ORTHEX_MIN_HOLD` alone
   switches back to a token count. Dev: `ORTHEX_GATE_FAKE_PRICE`.
 - **Contract address from /admin.** `/admin` signs in with SIWE (statement "Sign in to the Orthex admin"); only
@@ -322,7 +322,7 @@ stop on their own when idle.
   disk) and wins over `ORTHEX_TOKEN_ADDRESS`. The gate, the sandbox broker, the footer (`/api/site`) and the whitepaper
   read it on every request. Until it is set they say "To be announced" and the gate answers "$ORTHEX is not live yet".
 - **Teams tier removed** from the access tiers.
-- **Mainnet by default:** chain 4663 (`ORTHEX_CHAIN_ID`, `NEXT_PUBLIC_ORTHEX_CHAIN_ID`; testnet 46630). `ORTHEX_RPC_URL`
+- **Mainnet by default:** Elysium, chain 99901 (`ORTHEX_CHAIN_ID`, `NEXT_PUBLIC_ORTHEX_CHAIN_ID`; testnet 99801). `ORTHEX_RPC_URL`
   must point at a mainnet RPC.
 - **Domain orthex.codes:** `APP_DOMAIN=orthex.codes` in `.env.example`, `metadataBase`, and the CLI/desktop default
   `ORTHEX_SITE_URL` (`packages/core/src/login.ts`). The CLI default only reaches users with the next npm release.

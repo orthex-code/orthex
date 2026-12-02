@@ -4,7 +4,7 @@ import { createSiweMessage } from "viem/siwe";
 import { verifyLogin } from "../src/siwe";
 
 const DOMAIN = "orthex.test";
-const CHAIN = 46630;
+const CHAIN = 99801;
 const NONCE = "abcdef1234567890";
 const CODE = "ABCD-EFGH";
 

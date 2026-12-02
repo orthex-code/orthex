@@ -17,8 +17,8 @@ export interface GateSettings {
   production: boolean;
 }
 
-/** Robinhood Chain mainnet; the testnet is 46630 (set ORTHEX_CHAIN_ID). */
-const DEFAULT_CHAIN_ID = 4663;
+/** Elysium mainnet; the testnet is 99801 (set ORTHEX_CHAIN_ID). */
+const DEFAULT_CHAIN_ID = 99901;
 const DEFAULT_MIN_HOLD_USD = 10;
 const DEFAULT_MIN_HOLD = 25000;
 

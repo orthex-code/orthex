@@ -123,7 +123,7 @@ export const PAPER_SECTIONS: PaperSection[] = [
         items: [
           "orthex login (or /login in the terminal) shows a short code and opens the login page.",
           "You connect your wallet and sign a Sign-In with Ethereum message (EIP-4361). It costs no gas and approves nothing.",
-          "The server checks the code, the signature and your $ORTHEX balance on Robinhood Chain against the minimum.",
+          "The server checks the code, the signature and your $ORTHEX balance on Elysium against the minimum.",
           "If it passes, the server issues a signed pass (ES256 JWT) valid for 24 hours. Your copy of Orthex checks that signature with a public key built into it before every turn.",
           "The balance is checked again at every new login. The live agent on the web checks the 24-hour pass before every turn.",
         ],
@@ -140,7 +140,7 @@ export const PAPER_SECTIONS: PaperSection[] = [
     blocks: [
       {
         kind: "p",
-        text: "$ORTHEX is a token on Robinhood Chain. Its one job in the product is access: holding at least $10 worth of it unlocks Orthex. Contract: {{contract}}.",
+        text: "$ORTHEX is a token on Elysium. Its one job in the product is access: holding at least $10 worth of it unlocks Orthex. Contract: {{contract}}.",
       },
       {
         kind: "list",
@@ -185,7 +185,7 @@ export const PAPER_SECTIONS: PaperSection[] = [
           ["Login", "Early preview: the login site is not live; the dev gate is documented", "Login site live, then the dev gate leaves the docs"],
           ["Web", "Free demo for everyone; live agent in the browser for holders (no commands)", "Commands on the web would need a cloud sandbox; not planned yet"],
           ["Desktop", "Windows, unsigned", "Code signing; other platforms are not planned yet"],
-          ["Token", "Minimum: $10 of $ORTHEX; contract coming soon", "Contract address published at launch, on Robinhood Chain mainnet"],
+          ["Token", "Minimum: $10 of $ORTHEX; contract coming soon", "Contract address published at launch, on Elysium mainnet"],
         ],
       },
       {

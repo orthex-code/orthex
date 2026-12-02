@@ -6,13 +6,13 @@ import { custom, defineChain } from "viem";
 import { WagmiProvider, createConfig, injected } from "wagmi";
 
 /** Chain id the gate expects in the SIWE message. The page never asks the wallet to switch to it. */
-const ORTHEX_CHAIN_ID = Number(process.env.NEXT_PUBLIC_ORTHEX_CHAIN_ID) || 4663;
+const ORTHEX_CHAIN_ID = Number(process.env.NEXT_PUBLIC_ORTHEX_CHAIN_ID) || 99901;
 
 /** Minimal chain entry: wagmi needs one, but the login page makes no RPC calls from the browser. */
 const orthexChain = defineChain({
   id: ORTHEX_CHAIN_ID,
-  name: "Robinhood Chain",
-  nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
+  name: "Elysium",
+  nativeCurrency: { name: "HYPE", symbol: "HYPE", decimals: 18 },
   rpcUrls: { default: { http: [] } },
 });
 

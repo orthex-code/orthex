@@ -280,7 +280,7 @@ export function AdminClient() {
             </div>
           </div>
           <footer className="statusbar">
-            <span><span className="dot" />Robinhood Chain · {view.chainId}</span>
+            <span><span className="dot" />Elysium · {view.chainId}</span>
             <span>{view.rule}</span>
           </footer>
         </div>
