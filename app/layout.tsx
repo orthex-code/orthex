@@ -28,12 +28,13 @@ export const metadata: Metadata = {
   applicationName: "Orthex",
   openGraph: {
     type: "website",
+    url: "/",
     siteName: "Orthex ($ORTHEX)",
     title: TITLE,
     description: DESCRIPTION,
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
   },

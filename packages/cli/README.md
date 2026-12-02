@@ -2,7 +2,7 @@
 
 Orthex is a bring-your-own-key AI coding agent with a CRT terminal UI. It runs in your project folder, talks to the model provider you pick with your own API key, and can also run as an MCP server.
 
-> **Early preview.** The wallet login site is not live yet, so `orthex login` cannot unlock Orthex for now. To try it, use the dev gate (below).
+> **Before the token launch.** The login site [orthex.xyz](https://orthex.xyz) is live, but $ORTHEX is not launched yet, so `orthex login` only unlocks allowlisted wallets for now. Until then, use the dev gate (below).
 
 ## Install
 

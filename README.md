@@ -5,10 +5,12 @@ project with your own model key (Anthropic, OpenAI, Google, OpenRouter or a loca
 as an MCP server for Claude Code, Cursor or Claude Desktop, or as a Windows desktop app. Access is for $ORTHEX
 holders, checked with one wallet signature (no gas, no approval).
 
-The full install guide is also on the site at `/install`.
+Website: **https://orthex.xyz** (install guide at [orthex.xyz/install](https://orthex.xyz/install), docs at
+[orthex.xyz/docs](https://orthex.xyz/docs)).
 
-> **Early preview.** The wallet login site is not live yet, so `orthex login` cannot unlock Orthex for now. Until
-> then, start the CLI and the MCP server with `ORTHEX_DEV_GATE=1`, as shown below.
+> **Before the token launch.** The login site is live, but $ORTHEX is not launched yet, so `orthex login` only
+> unlocks allowlisted wallets for now. Until the launch, start the CLI and the MCP server with `ORTHEX_DEV_GATE=1`,
+> as shown below.
 
 ## Install
 
