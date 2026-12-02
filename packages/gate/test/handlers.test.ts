@@ -9,7 +9,7 @@ import type { GateSettings } from "../src/settings";
 
 const DOMAIN = "orthex.test";
 const SITE = `https://${DOMAIN}`;
-const CHAIN = 99801;
+const CHAIN = 46630;
 const IP_ENV = { TRUST_PROXY_IP: "true" };
 
 let privateKeyPem = "";

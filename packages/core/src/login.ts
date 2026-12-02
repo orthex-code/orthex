@@ -5,7 +5,7 @@ import { orthexHome } from "./paths";
 
 /** Base URL of the Orthex site, without a trailing slash. */
 export function siteUrl(): string {
-  return (process.env.ORTHEX_SITE_URL ?? "https://orthex.codes").replace(/\/+$/, "");
+  return (process.env.ORTHEX_SITE_URL ?? "https://orthex.xyz").replace(/\/+$/, "");
 }
 
 export interface DeviceCode {

@@ -5,7 +5,7 @@ Date: 2026-11-21. Status: approved by the owner ("Yes, build it") and built (pla
 
 ## Intent
 
-Holders press GO LIVE on `orthex.codes/terminal` and use the real Orthex agent without installing anything and
+Holders press GO LIVE on `orthex.xyz/terminal` and use the real Orthex agent without installing anything and
 without the owner paying for compute. The model is the holder's own key (OpenRouter, Anthropic, OpenAI or Google);
 the agent works on files held in the browser tab.
 

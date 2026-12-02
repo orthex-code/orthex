@@ -24,7 +24,7 @@
 
 - **Brand and copy:**
   - Brand Orthex / $ORTHEX. No "Fresco", "$FRSC" or "Ardor" in user-facing strings anywhere in `app/`, `components/`, `lib/landing/`, `packages/` or `apps/`. Code comments that cite the origin are allowed.
-  - Exact disclaimer: "Not financial advice. $ORTHEX carries no promise of value. Not affiliated with Kinetiq or Hyperliquid."
+  - Exact disclaimer: "Not financial advice. $ORTHEX carries no promise of value. Not affiliated with Robinhood Markets, Inc."
   - Colours: up/positive = `#7CC4FF`, down/negative = `#FF8466`, never green/red. The CRT orange is `#FF8C33`.
 - **Window security** (every BrowserWindow):
   - `contextIsolation: true`, `sandbox: true`, `nodeIntegration: false`, `webSecurity: true`, no preload.

@@ -30,7 +30,7 @@ ln -sfn "$RELEASE" "$APP/current"
 
 cat > /etc/systemd/system/orthex-web.service <<UNIT
 [Unit]
-Description=Orthex site (orthex.codes) on 127.0.0.1:5350
+Description=Orthex site (orthex.xyz) on 127.0.0.1:5350
 After=network-online.target
 Wants=network-online.target
 # A crash loop (for example the memory ceiling hit again and again) stops after 5 tries in 5 minutes.

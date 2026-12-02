@@ -88,8 +88,8 @@ const run = (f: ReturnType<typeof fake>, extra: Partial<Parameters<typeof startD
   startDeviceLogin({ fetch: f.fetchFn, sleep: f.sleep, site: "http://localhost:3000", onCode: () => {}, ...extra });
 
 describe("siteUrl", () => {
-  it("defaults to https://orthex.codes and strips a trailing slash", () => {
-    expect(siteUrl()).toBe("https://orthex.codes");
+  it("defaults to https://orthex.xyz and strips a trailing slash", () => {
+    expect(siteUrl()).toBe("https://orthex.xyz");
     process.env.ORTHEX_SITE_URL = "https://example.test//";
     expect(siteUrl()).toBe("https://example.test");
   });

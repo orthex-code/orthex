@@ -258,7 +258,7 @@ export const HOLDER_ACCESS: Story = {
   body:
     "The agent runs for wallets that hold the $ORTHEX minimum. The minimum is not final yet.\n\n" +
     "Log in once: connect a wallet and sign one message. It costs no gas and approves nothing. A login lasts 24 hours.\n\n" +
-    "Log in with /login in the app or `orthex login` in your terminal. Contract address and the $10 minimum: orthex.codes/docs.",
+    "Log in with /login in the app or `orthex login` in your terminal. Contract address and the $10 minimum: orthex.xyz/docs.",
 };
 
 export const HELP_ROWS: [string, string][] = [

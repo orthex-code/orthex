@@ -22,7 +22,7 @@ const DESCRIPTION =
 
 // Favicon comes from the app/icon.svg file convention (the Orthex hexagon mark), on every route.
 export const metadata: Metadata = {
-  metadataBase: new URL("https://orthex.codes"),
+  metadataBase: new URL("https://orthex.xyz"),
   title: TITLE,
   description: DESCRIPTION,
   applicationName: "Orthex",

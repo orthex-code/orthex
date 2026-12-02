@@ -1,12 +1,12 @@
 
-# orthex.codes: Caddy terminates TLS (Let's Encrypt) and proxies to orthex-web.service on 127.0.0.1:5350.
+# orthex.xyz: Caddy terminates TLS (Let's Encrypt) and proxies to orthex-web.service on 127.0.0.1:5350.
 # Appended to /etc/caddy/Caddyfile on the shared VPS (infra/deploy/README.md).
 
-www.orthex.codes {
-	redir https://orthex.codes{uri} permanent
+www.orthex.xyz {
+	redir https://orthex.xyz{uri} permanent
 }
 
-orthex.codes {
+orthex.xyz {
 	encode zstd gzip
 
 	header {

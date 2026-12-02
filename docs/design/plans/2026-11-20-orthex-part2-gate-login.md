@@ -18,7 +18,7 @@
 
 ## Global Constraints
 
-- **Brand:** Orthex, $ORTHEX. No "Fresco", "$FRSC" or "Ardor" in user-facing strings. Disclaimer (exact): "Not financial advice. $ORTHEX carries no promise of value. Not affiliated with Kinetiq or Hyperliquid."
+- **Brand:** Orthex, $ORTHEX. No "Fresco", "$FRSC" or "Ardor" in user-facing strings. Disclaimer (exact): "Not financial advice. $ORTHEX carries no promise of value. Not affiliated with Robinhood Markets, Inc."
 - **Colours:** up = blue `#7CC4FF`, down/error = `#FF8466`. Never green or red.
 - **What the server sees:** only the wallet address, the SIWE message and signature, and the device code. Never prompts, code or API keys.
 - **Signing key:** `ORTHEX_GATE_PRIVATE_KEY` (PKCS8 PEM) exists only in server env or `.env.local`. It is never committed, never logged, and never in test fixtures. Tests generate their own key pairs at runtime.
@@ -32,7 +32,7 @@
   - `pollToken` is 32 random bytes as hex. An approved token is returned by poll **once**, then the entry is deleted.
 - **SIWE checks:**
   - domain = `APP_DOMAIN`; in production a missing `APP_DOMAIN` is a server error.
-  - `chainId` = `ORTHEX_CHAIN_ID`, default 99901.
+  - `chainId` = `ORTHEX_CHAIN_ID`, default 46630.
   - The nonce is the one issued for that code: single use, 5 min.
   - The statement contains the code; message age is ≤ 10 min; the message is ≤ 2000 chars.
   - Signature check uses viem `verifyMessage`, with a fallback to `publicClient.verifyMessage` for ERC-1271 when an RPC is configured.
@@ -40,7 +40,7 @@
   - Client IP follows newbrand's rules: `TRUST_CF_IP=true` uses `CF-Connecting-IP`, `TRUST_PROXY_IP=true` uses `X-Real-IP`; otherwise `"unknown"`.
   - A limited request returns 429 with a `Retry-After` header.
 - **Server env:**
-  - `ORTHEX_CHAIN_ID` (default 99901), `ORTHEX_RPC_URL`
+  - `ORTHEX_CHAIN_ID` (default 46630), `ORTHEX_RPC_URL`
   - `ORTHEX_TOKEN_ADDRESS`, `ORTHEX_MIN_HOLD` (whole tokens, default 25000)
   - `GATE_ALLOWLIST`, `APP_DOMAIN`, `ORTHEX_GATE_PRIVATE_KEY`
   - `ORTHEX_GATE_FAKE_BALANCE` (whole tokens). It is ignored and logged once as refused when `NODE_ENV=production`.
@@ -116,7 +116,7 @@ NOTES.md, .env.example
   - `isAllowlisted(address: string, allowlist: string[]): boolean`
 
 - [ ] **Step 1: Scaffold the package.** Copy `packages/core`'s package/tsconfig/vitest conventions (ESM, `types` → `src/index.ts`). Install deps: `npm i -w @orthex/gate viem@2 zod@4 jose@6` and dev deps `vitest typescript @types/node`.
-- [ ] **Step 2: Write failing tests.** In `siwe.test.ts`, use `privateKeyToAccount(generatePrivateKey())` and `createSiweMessage` with domain `orthex.test`, chain 99801, a nonce, the statement `Log in to Orthex CLI with code ABCD-EFGH`, and `issuedAt` = now.
+- [ ] **Step 2: Write failing tests.** In `siwe.test.ts`, use `privateKeyToAccount(generatePrivateKey())` and `createSiweMessage` with domain `orthex.test`, chain 46630, a nonce, the statement `Log in to Orthex CLI with code ABCD-EFGH`, and `issuedAt` = now.
   - valid → ok, with the lowercase or checksummed address returned;
   - wrong domain → `ok:false`;
   - wrong chain → `"Wrong chain"`;
@@ -133,7 +133,7 @@ NOTES.md, .env.example
   - `isAllowlisted` is case-insensitive.
 
   In `settings.test.ts`:
-  - defaults: chain 99801, min 25000;
+  - defaults: chain 46630, min 25000;
   - fake balance ignored in production;
   - bad token address → undefined;
   - allowlist trimming and filtering.
@@ -381,6 +381,6 @@ NOTES.md, .env.example
   7. Repeat with `ORTHEX_GATE_FAKE_BALANCE=10` → CLI exit 1 with the "holds less than" reason, and `-p` exits 3.
 
   Record the commands and output in the report.
-- [ ] **Step 2: Update NOTES.md and `.env.example`** with exact env names and the steps to generate keys. State that the live chain check has not been run (fake chain only), and that the chain RPC may need the VPS.
+- [ ] **Step 2: Update NOTES.md and `.env.example`** with exact env names and the steps to generate keys. State that the live chain check has not been run (fake chain only), and that the Robinhood RPC may need the VPS or 1.1.1.1.
 - [ ] **Step 3: Full verification.** Run `npm test` (all workspaces), every tsc, eslint, and `npm run build -w orthex-code`. Check `git status` shows no `.env.local` and no private key anywhere: `git grep -n "BEGIN PRIVATE KEY"` returns nothing.
 - [ ] **Step 4:** Commit: `docs: wallet login and gate server notes`.

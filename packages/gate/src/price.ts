@@ -5,8 +5,8 @@
  */
 export type PriceReader = () => Promise<number | null>;
 
-/** DexScreener and GeckoTerminal both call Elysium "elysium". */
-const DEFAULT_CHAIN_SLUG = "elysium";
+/** DexScreener and GeckoTerminal both call Robinhood Chain "robinhood". */
+const DEFAULT_CHAIN_SLUG = "robinhood";
 const CACHE_MS = 60_000;
 
 type Fetch = (url: string, init?: RequestInit) => Promise<Response>;

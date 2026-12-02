@@ -15,7 +15,7 @@ beforeAll(async () => {
 });
 
 const settings = (over: Partial<GateSettings> = {}): GateSettings => ({
-  chainId: 99801,
+  chainId: 46630,
   minHold: 25000,
   allowlist: [],
   privateKeyPem,
@@ -51,7 +51,7 @@ function setup(o: { balance?: BalanceReader | null; limits?: object; now?: () =>
   return { h, ...fake };
 }
 
-const token = (pem = privateKeyPem, wallet = WALLET) => issueToken({ privateKeyPem: pem, wallet, chainId: 99801, minHold: 25000 });
+const token = (pem = privateKeyPem, wallet = WALLET) => issueToken({ privateKeyPem: pem, wallet, chainId: 46630, minHold: 25000 });
 const req = (method: string, auth?: string) =>
   new Request("http://localhost:3400/api/sandbox", { method, headers: auth ? { authorization: `Bearer ${auth}` } : {} });
 

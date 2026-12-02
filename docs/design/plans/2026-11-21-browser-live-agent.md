@@ -128,5 +128,5 @@
 - Modify: `lib/landing/whitepaper.ts` (sandbox lines → "live in your browser" and "cannot run commands"), `lib/landing/content.ts` if it mentions cloud sandboxes, `NOTES.md`, `infra/deploy/README.md`, the spec's status line.
 
 - [ ] **Step 1:** Update the copy; run `npm test` (all workspaces + brand). Expected: PASS.
-- [ ] **Step 2:** Build (`npm run build`), stage and upload as in `infra/deploy/README.md`, run `install-release.sh`. Expected: `orthex-web` active, `https://orthex.codes/terminal` 200, GO LIVE visible without `ORTHEX_SANDBOX_DRIVER`.
+- [ ] **Step 2:** Build (`npm run build`), stage and upload as in `infra/deploy/README.md`, run `install-release.sh`. Expected: `orthex-web` active, `https://orthex.xyz/terminal` 200, GO LIVE visible without `ORTHEX_SANDBOX_DRIVER`.
 - [ ] **Step 3: Commit** `docs: live agent in the browser` and push.

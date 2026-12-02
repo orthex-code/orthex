@@ -113,7 +113,7 @@ describe("checkGate", () => {
 
   it("accepts a token issued by @orthex/gate issueToken", async () => {
     const { publicKey, privateKey } = await generateKeyPair("ES256", { extractable: true });
-    const token = await issueToken({ privateKeyPem: await exportPKCS8(privateKey), wallet: "0xAbC", chainId: 99801, minHold: 1 });
+    const token = await issueToken({ privateKeyPem: await exportPKCS8(privateKey), wallet: "0xAbC", chainId: 46630, minHold: 1 });
     writeToken(token);
     expect(await checkGate(Date.now(), await exportSPKI(publicKey))).toEqual({ ok: true, wallet: "0xabc" });
   });

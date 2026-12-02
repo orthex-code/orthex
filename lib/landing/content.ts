@@ -11,7 +11,7 @@ export const BRAND = {
   minHold: "$10 of $ORTHEX",
   /** Shown until the owner sets the contract address in /admin (read live from /api/site). */
   contractPending: "Soon",
-  siteUrl: "https://orthex.codes",
+  siteUrl: "https://orthex.xyz",
   terminalHref: "/terminal",
   /** Install guide (app/install): CLI on npm, MCP, and the Windows installer on GitHub Releases. */
   installHref: "/install",

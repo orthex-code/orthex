@@ -1,6 +1,6 @@
 {
   "name": "orthex-code",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "mcpName": "io.github.orthex-code/orthex-mcp",
   "description": "Orthex: a bring-your-own-key AI coding agent with a CRT terminal UI.",
   "license": "UNLICENSED",

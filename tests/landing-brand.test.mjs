@@ -71,7 +71,7 @@ test("works-with marquee lists only model providers and MCP hosts", () => {
   const copy = files.find((f) => f.rel === "lib/landing/content.ts").code;
   const list = copy.match(/export const WORKS_WITH = \[([\s\S]*?)\]/)?.[1] ?? "";
   assert.ok(list, "WORKS_WITH not found");
-  assert.ok(!/ELYSIUM|CHAIN/i.test(list), "the token chain is not a model or a host: keep it out of WORKS_WITH");
+  assert.ok(!/ROBINHOOD|CHAIN/i.test(list), "the token chain is not a model or a host: keep it out of WORKS_WITH");
 });
 
 test("landing copy names Orthex and $ORTHEX", () => {

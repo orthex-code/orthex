@@ -23,7 +23,7 @@
 ## Global Constraints
 
 - Brand **Orthex**, ticker **$ORTHEX**. npm package `orthex-code`, binary `orthex`. No "Fresco", "$FRSC" or "Ardor" in any user-facing string in `packages/` (code comments that cite origin are fine).
-- **Disclaimer copy (exact):** "Not financial advice. $ORTHEX carries no promise of value. Not affiliated with Kinetiq or Hyperliquid."
+- **Disclaimer copy (exact):** "Not financial advice. $ORTHEX carries no promise of value. Not affiliated with Robinhood Markets, Inc."
 - **Colours:** up/added = blue `#7CC4FF`, down/removed = `#FF8466`, never green/red. The CRT is single-phosphor, so in the CRT UI added/removed lines are shown with `+`/`-` prefixes and brightness levels. The colour rule applies to `-p` output (24-bit ANSI) and any HTML.
 - **Default CRT palette:** `orange`.
 - **Never change these files' logic:** `renderer.ts`, `shaders.ts`, `intro.ts`, `world3d.ts`, `char-grid.ts`. Moving them and fixing import paths is allowed.

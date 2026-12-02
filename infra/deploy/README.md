@@ -1,8 +1,8 @@
-# Deploying orthex.codes
+# Deploying orthex.xyz
 
 ## Launch on a new VPS (checklist)
 
-1. Domain: register it and point an `A` record (and `www`) at the VPS. If it is not `orthex.codes`, change it in
+1. Domain: register it and point an `A` record (and `www`) at the VPS. If it is not `orthex.xyz`, change it in
    `app/layout.tsx` (metadataBase), `lib/landing/content.ts` (siteUrl), `packages/core/src/login.ts` (CLI default),
    `packages/ui/src/engine/content.ts`, `Caddyfile.orthex` and `install-release.sh`.
 2. Server: Node.js 20.19+ and Caddy installed; append `Caddyfile.orthex` to `/etc/caddy/Caddyfile`, reload Caddy.
